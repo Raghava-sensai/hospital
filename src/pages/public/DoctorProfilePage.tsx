@@ -50,7 +50,7 @@ export function DoctorProfilePage() {
             <select
               id="profile-doc-switch"
               className="form-select"
-              style={{ width: 'auto', minWidth: '240px' }}
+              style={{ width: '100%', maxWidth: '300px' }}
               value={doctor.id}
               onChange={(e) => openDoctorProfile(e.target.value)}
             >

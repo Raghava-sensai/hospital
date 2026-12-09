@@ -232,7 +232,7 @@ export function DoctorConsultationPage() {
             <select
               id="consult-apt-switch"
               className="form-select"
-              style={{ width: 'auto', minWidth: '220px' }}
+              style={{ width: '100%', maxWidth: '300px' }}
               value={appointment.id}
               onChange={(e) => openConsultation(e.target.value)}
             >

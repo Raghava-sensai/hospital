@@ -74,7 +74,7 @@ export function DoctorTodayPage() {
         </div>
 
         <section className="section-offwhite row-between">
-          <div className="form-field" style={{ flex: 1, minWidth: '240px' }}>
+          <div className="form-field" style={{ flex: 1, minWidth: 0 }}>
             <label htmlFor="active-doctor-select" className="form-label">
               Viewing Schedule As
             </label>
