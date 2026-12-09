@@ -26,8 +26,9 @@ import {
   UiStatePreview,
 } from '../types';
 import { createSeedState } from '../data/seedData';
+import { SITE_CONTENT } from '../config/siteContent';
 
-const STORAGE_KEY = 'arogya_hospital_prototype_v1';
+const STORAGE_KEY = 'hospital_site_state_v2';
 const DOCTOR_FILTER_KEY = 'arogya_selected_doctor_filter';
 const UI_PREVIEW_KEY = 'arogya_ui_preview';
 
@@ -332,8 +333,8 @@ export function HospitalProvider({ children }: { children: React.ReactNode }) {
       screen === 'news-detail' && activeNewsId
         ? state.news.find((n) => n.id === activeNewsId)?.title
         : undefined;
-    const pageTitle = articleTitle || SCREEN_LABELS[screen] || 'Hospital Prototype';
-    document.title = `${pageTitle} — Arogya Care Hospital`;
+    const pageTitle = articleTitle || SCREEN_LABELS[screen] || SITE_CONTENT.hospitalName;
+    document.title = `${pageTitle} — ${SITE_CONTENT.hospitalName}`;
   }, [activeNewsId, screen, state.news]);
 
   // Sync updates across open browser tabs

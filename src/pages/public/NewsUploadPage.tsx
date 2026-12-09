@@ -349,7 +349,6 @@ export function NewsUploadPage() {
                         width: '100%',
                         maxHeight: '220px',
                         objectFit: 'cover',
-                        borderRadius: '8px',
                       }}
                     />
                   )}

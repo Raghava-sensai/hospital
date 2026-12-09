@@ -1,4 +1,4 @@
-import { Award, CalendarCheck, CheckCircle2, Clock, MapPin, Stethoscope } from 'lucide-react';
+import { Award, CalendarCheck, Clock, MapPin, Stethoscope } from 'lucide-react';
 import { useHospital } from '../../context/HospitalContext';
 import { PreviewStateGate } from '../../components/ui';
 
@@ -37,15 +37,14 @@ export function DoctorProfilePage() {
       emptyTitle="Doctor profile unavailable"
     >
       <div className="stack-lg">
-        {/* Switcher so visitors can inspect any doctor's full profile */}
         <div className="section-offwhite row-between">
           <div>
-            <span style={{ color: '#1D4ED8', fontWeight: 700 }}>OUR DOCTOR PROFILE</span>
+            <span className="hero-eyebrow">DOCTOR PROFILE</span>
             <h1 style={{ margin: 0 }}>{doctor.name}</h1>
           </div>
           <div className="row-wrap">
             <label htmlFor="profile-doc-switch" className="form-label">
-              View Practitioner:
+              Practitioner:
             </label>
             <select
               id="profile-doc-switch"
@@ -64,22 +63,20 @@ export function DoctorProfilePage() {
           </div>
         </div>
 
-        {/* Main Profile + Immediate Consultation CTA */}
         <section className="grid-cards">
           <div className="card stack-md">
             <div className="row-wrap" style={{ alignItems: 'center' }}>
               <div
                 aria-hidden="true"
                 style={{
-                  width: '84px',
-                  height: '84px',
-                  borderRadius: '50%',
-                  backgroundColor: '#1D4ED8',
+                  width: '76px',
+                  height: '76px',
+                  background: 'linear-gradient(120deg, #059669, #1D4ED8)',
                   color: '#FFFFFF',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  fontSize: '1.75rem',
+                  fontSize: '1.5rem',
                   fontWeight: 700,
                   flexShrink: 0,
                 }}
@@ -88,55 +85,38 @@ export function DoctorProfilePage() {
               </div>
               <div>
                 <h2 style={{ margin: 0 }}>{doctor.name}</h2>
-                <p style={{ margin: '0.25rem 0', color: '#1D4ED8', fontWeight: 700 }}>
-                  {department?.name || 'Outpatient Department'}
+                <p style={{ margin: '0.25rem 0', color: '#059669', fontWeight: 700 }}>
+                  {department?.name || 'Department'}
                 </p>
-                <p style={{ margin: 0, color: '#4B5563' }}>{doctor.qualification}</p>
+                <p style={{ margin: 0, color: '#475569' }}>{doctor.qualification}</p>
               </div>
             </div>
 
-            <div className="section-offwhite stack-sm">
+            <div className="surface-band stack-sm">
               <p style={{ margin: 0 }}>
-                <Award size={18} color="#1D4ED8" aria-hidden="true" />{' '}
-                <strong>Verified Experience (Prototype Sample):</strong> {doctor.experienceYears}{' '}
-                years in clinical practice
+                <Award size={17} color="#059669" aria-hidden="true" />{' '}
+                <strong>Experience:</strong> {doctor.experienceYears} years
               </p>
               <p style={{ margin: 0 }}>
-                <MapPin size={18} color="#1D4ED8" aria-hidden="true" />{' '}
-                <strong>Consultation Room:</strong> {doctor.room} ({department?.floor || 'OPD'})
+                <MapPin size={17} color="#059669" aria-hidden="true" />{' '}
+                <strong>Room:</strong> {doctor.room} ({department?.floor || 'OPD'})
               </p>
               <p style={{ margin: 0 }}>
-                <Clock size={18} color="#1D4ED8" aria-hidden="true" />{' '}
-                <strong>Available Days:</strong> {doctor.availableDays.join(', ')}
+                <Clock size={17} color="#059669" aria-hidden="true" />{' '}
+                <strong>Available:</strong> {doctor.availableDays.join(', ')}
               </p>
             </div>
 
-            <p style={{ margin: 0 }}>{doctor.bio}</p>
+            <p style={{ margin: 0, color: '#475569' }}>{doctor.bio}</p>
           </div>
 
-          {/* Right column: Consultation CTA & Process */}
           <div className="card stack-md">
-            <h2 style={{ margin: 0 }}>Book a Consultation with {doctor.name}</h2>
-            <p style={{ margin: 0, color: '#4B5563' }}>
-              Choose instant OPD slot booking (with token number) or submit a quick appointment
-              request for staff confirmation.
+            <h2 style={{ margin: 0 }}>Schedule a Consultation</h2>
+            <p style={{ margin: 0, color: '#475569' }}>
+              Select an exact consultation slot or submit a quick appointment request.
             </p>
 
-            <div className="stack-sm">
-              <h3>What Your Consultation Involves</h3>
-              {[
-                'Review of current symptoms, prior reports, and medical history',
-                'Clear explanation of care options and realistic expectations',
-                'Written care plan or consent-protected digital prescription',
-              ].map((step) => (
-                <div key={step} className="row-wrap">
-                  <CheckCircle2 size={18} color="#15803D" aria-hidden="true" />
-                  <span>{step}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="stack-sm">
+            <div className="row-wrap">
               <button
                 type="button"
                 className="btn btn-primary btn-full-mobile"
@@ -146,41 +126,17 @@ export function DoctorProfilePage() {
                 }}
               >
                 <CalendarCheck size={18} aria-hidden="true" />
-                <span>Book Slot with {doctor.name}</span>
+                <span>Book Slot</span>
               </button>
 
               <a
                 href={buildPageUrl('public', 'request-appointment')}
-                className="btn btn-secondary btn-full-mobile"
+                className="btn btn-secondary"
               >
                 <Stethoscope size={18} aria-hidden="true" />
-                <span>Send Quick Appointment Request</span>
+                <span>Request Appointment</span>
               </a>
             </div>
-          </div>
-        </section>
-
-        {/* Daily OPD Slots Preview */}
-        <section className="card stack-sm">
-          <h2 style={{ margin: 0 }}>Typical Consultation Slots</h2>
-          <p style={{ margin: 0, color: '#4B5563' }}>
-            Live availability is shown during booking. Standard slots for {doctor.name}:
-          </p>
-          <div className="row-wrap">
-            {doctor.slots.map((slot) => (
-              <span
-                key={slot}
-                style={{
-                  backgroundColor: '#F7F9FC',
-                  border: '1px solid #D1D5DB',
-                  borderRadius: '8px',
-                  padding: '0.375rem 0.75rem',
-                  fontWeight: 600,
-                }}
-              >
-                {slot}
-              </span>
-            ))}
           </div>
         </section>
       </div>

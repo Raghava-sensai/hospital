@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { AlertCircle, CalendarCheck, CheckCircle2, PhoneCall } from 'lucide-react';
+import { AlertCircle, CalendarCheck, PhoneCall } from 'lucide-react';
 import { useHospital } from '../../context/HospitalContext';
+import { SITE_CONTENT } from '../../config/siteContent';
 import { PreviewStateGate, SuccessBanner } from '../../components/ui';
 import { getRelativeDateISO } from '../../data/seedData';
 import { AppointmentRequest } from '../../types';
@@ -9,7 +10,6 @@ export function RequestAppointmentPage() {
   const {
     state,
     submitAppointmentRequest,
-    navigate,
     buildPageUrl,
     uiPreview,
     setUiPreview,
@@ -37,7 +37,7 @@ export function RequestAppointmentPage() {
       return;
     }
     if (!consentChecked) {
-      setError('Please confirm consent for the hospital desk to contact you.');
+      setError('Please confirm consent to be contacted regarding this appointment.');
       return;
     }
 
@@ -63,17 +63,16 @@ export function RequestAppointmentPage() {
         <div className="row-between">
           <div>
             <h1>Appointments</h1>
-            <p style={{ margin: 0, color: '#4B5563' }}>
-              Submit an appointment request below, or sign in to pick a live time slot and receive
-              an instant token.
+            <p style={{ margin: 0, color: '#475569' }}>
+              Request an appointment or sign in to select a live time slot.
             </p>
           </div>
           <a
             href={buildPageUrl('patient', state.currentPatient ? 'book' : 'signin')}
-            className="btn btn-secondary btn-full-mobile"
+            className="btn btn-secondary"
           >
             <CalendarCheck size={18} aria-hidden="true" />
-            <span>Instant Slot &amp; Token Booking</span>
+            <span>Direct Slot Booking</span>
           </a>
         </div>
 
@@ -83,40 +82,24 @@ export function RequestAppointmentPage() {
 
             {submitted ? (
               <div className="stack-md">
-                <SuccessBanner message="Appointment request received!" />
-                <div className="section-offwhite stack-sm">
-                  <p style={{ margin: 0 }}>
-                    <strong>Reference:</strong> {submitted.id.toUpperCase()}
-                  </p>
+                <SuccessBanner message="Appointment request submitted." />
+                <div className="surface-band stack-sm">
                   <p style={{ margin: 0 }}>
                     <strong>Patient:</strong> {submitted.patientName} ({submitted.mobile})
                   </p>
                   <p style={{ margin: 0 }}>
-                    <strong>Treatment / Department:</strong> {submitted.treatment}
+                    <strong>Treatment:</strong> {submitted.treatment}
                   </p>
                   <p style={{ margin: 0 }}>
                     <strong>Preferred Date &amp; Window:</strong> {submitted.preferredDate} •{' '}
                     {submitted.preferredTime}
                   </p>
-                  <p style={{ margin: 0, color: '#4B5563' }}>
-                    <strong>Please note:</strong> This is a request and is not a confirmed slot
-                    until hospital reception contacts you or confirms it on the Reception Queue
-                    Board.
-                  </p>
                 </div>
 
-                <div className="row-wrap">
+                <div>
                   <button
                     type="button"
-                    className="btn btn-primary"
-                    onClick={() => navigate('reception', 'queue')}
-                  >
-                    <CheckCircle2 size={18} aria-hidden="true" />
-                    <span>View in Reception Queue (Demo)</span>
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn-subtle"
+                    className="btn btn-secondary"
                     onClick={() => setSubmitted(null)}
                   >
                     Submit Another Request
@@ -215,12 +198,12 @@ export function RequestAppointmentPage() {
 
                 <div className="form-field">
                   <label htmlFor="req-msg" className="form-label">
-                    Brief Note (Optional — avoid sensitive medical history)
+                    Notes (Optional)
                   </label>
                   <textarea
                     id="req-msg"
                     className="form-textarea"
-                    placeholder="e.g. First consultation for knee pain, prefer morning slot"
+                    placeholder="Optional scheduling note"
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                   />
@@ -231,11 +214,10 @@ export function RequestAppointmentPage() {
                     type="checkbox"
                     checked={consentChecked}
                     onChange={(e) => setConsentChecked(e.target.checked)}
-                    style={{ width: '22px', height: '22px' }}
+                    style={{ width: '20px', height: '20px' }}
                   />
                   <span>
-                    I consent to Arogya Care Hospital contacting me regarding this appointment
-                    request.
+                    I consent to {SITE_CONTENT.hospitalName} contacting me regarding this request.
                   </span>
                 </label>
 
@@ -247,29 +229,24 @@ export function RequestAppointmentPage() {
             )}
           </div>
 
-          {/* Right column: Phone & Instant Booking alternatives */}
           <div className="stack-md">
             <div className="card stack-sm">
-              <h2 style={{ margin: 0 }}>Need Direct Help?</h2>
-              <p style={{ margin: 0 }}>
-                <strong>Appointment Desk:</strong> +91 80 4100 0200 (Mon–Sat, 8:00 AM – 8:00 PM)
-              </p>
-              <p style={{ margin: 0, color: '#4B5563' }}>
-                <strong>WhatsApp Desk (Demo):</strong> +91 98450 00108
-              </p>
+              <h2 style={{ margin: 0 }}>Phone Desk</h2>
+              <p style={{ margin: 0 }}>{SITE_CONTENT.phoneDisplay}</p>
+              <p style={{ margin: 0, color: '#475569' }}>{SITE_CONTENT.hours.opd}</p>
               <div>
-                <a href="tel:+918041000200" className="btn btn-secondary">
+                <a href={SITE_CONTENT.phoneHref} className="btn btn-secondary">
                   <PhoneCall size={18} aria-hidden="true" />
-                  <span>Call Appointment Desk</span>
+                  <span>Call Clinic</span>
                 </a>
               </div>
             </div>
 
-            <div className="card stack-sm" style={{ borderColor: '#B91C1C' }}>
-              <h3 style={{ margin: 0, color: '#B91C1C' }}>Medical Emergency?</h3>
-              <p style={{ margin: 0 }}>
-                Do not use an appointment request form for urgent or emergency symptoms. Call{' '}
-                <strong>108</strong> immediately or visit our 24×7 Emergency wing.
+            <div className="surface-band stack-sm">
+              <h3 style={{ margin: 0, color: '#B91C1C' }}>Emergency</h3>
+              <p style={{ margin: 0, color: '#475569' }}>
+                For urgent symptoms, call <strong>{SITE_CONTENT.emergencyNumber}</strong>{' '}
+                immediately.
               </p>
             </div>
           </div>

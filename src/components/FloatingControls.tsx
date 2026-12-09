@@ -1,5 +1,6 @@
 import { CalendarCheck, PhoneCall } from 'lucide-react';
 import { useHospital } from '../context/HospitalContext';
+import { SITE_CONTENT } from '../config/siteContent';
 
 export function FloatingControls() {
   const { buildPageUrl } = useHospital();
@@ -17,19 +18,19 @@ export function FloatingControls() {
         <span>BOOK NOW</span>
       </a>
 
-      {/* Desktop floating red Call button */}
+      {/* Desktop floating gradient Call button */}
       <a
-        href="tel:+918041000108"
+        href={SITE_CONTENT.phoneHref}
         className="floating-call-btn"
-        aria-label="Call hospital helpline +91 80 4100 0108"
-        title="Call Hospital Helpline (+91 80 4100 0108)"
+        aria-label={`Call ${SITE_CONTENT.phoneDisplay}`}
+        title={`Call ${SITE_CONTENT.phoneDisplay}`}
       >
-        <PhoneCall size={24} aria-hidden="true" />
+        <PhoneCall size={22} aria-hidden="true" />
       </a>
 
       {/* Mobile fixed bottom action bar */}
       <div className="mobile-bottom-bar" role="region" aria-label="Quick contact and booking bar">
-        <a href="tel:108" className="btn btn-danger" style={{ flex: 1 }}>
+        <a href={SITE_CONTENT.phoneHref} className="btn btn-secondary" style={{ flex: 1 }}>
           <PhoneCall size={18} aria-hidden="true" />
           <span>Call Now</span>
         </a>

@@ -117,10 +117,9 @@ export function DoctorCard({
         </div>
         <span
           style={{
-            backgroundColor: '#F7F9FC',
-            border: '1px solid #D1D5DB',
-            borderRadius: '8px',
-            padding: '0.25rem 0.625rem',
+            color: '#065F46',
+            borderBottom: '2px solid #059669',
+            padding: '0.125rem 0.25rem',
             fontWeight: 600,
           }}
         >

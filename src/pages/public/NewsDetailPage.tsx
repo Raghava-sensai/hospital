@@ -92,8 +92,6 @@ export function NewsDetailPage() {
                 width: '100%',
                 maxHeight: '380px',
                 objectFit: 'cover',
-                borderRadius: '8px',
-                border: '1px solid #D1D5DB',
               }}
             />
           )}

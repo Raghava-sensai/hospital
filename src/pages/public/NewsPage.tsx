@@ -188,8 +188,6 @@ export function NewsPage() {
                         width: '100%',
                         maxHeight: '260px',
                         objectFit: 'cover',
-                        borderRadius: '8px',
-                        border: '1px solid #E5E7EB',
                       }}
                     />
                   )}

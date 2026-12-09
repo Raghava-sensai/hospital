@@ -10,10 +10,8 @@ import {
   Info,
   Menu,
   Newspaper,
-  PhoneCall,
   Pill,
   PlusCircle,
-  RotateCcw,
   Settings,
   Stethoscope,
   UserCheck,
@@ -21,7 +19,8 @@ import {
   X,
 } from 'lucide-react';
 import { useHospital } from '../context/HospitalContext';
-import { Role, ScreenId, UiStatePreview } from '../types';
+import { SITE_CONTENT } from '../config/siteContent';
+import { Role, ScreenId } from '../types';
 
 interface NavChild {
   label: string;
@@ -48,14 +47,14 @@ const ROLE_CONFIG: Record<
     defaultScreen: 'home',
     nav: [
       { label: 'Home', screen: 'home', icon: Home },
-      { label: 'About Us', screen: 'about', icon: Info },
+      { label: 'About', screen: 'about', icon: Info },
       {
-        label: 'Our Doctor',
+        label: 'Doctor',
         screen: 'doctor-profile',
         icon: Stethoscope,
         children: [
-          { label: 'Featured Doctor Profile', screen: 'doctor-profile' },
-          { label: 'All Doctors Directory', screen: 'doctors' },
+          { label: 'Our Doctor Profile', screen: 'doctor-profile' },
+          { label: 'Doctors Directory', screen: 'doctors' },
         ],
       },
       {
@@ -69,16 +68,16 @@ const ROLE_CONFIG: Record<
         ],
       },
       {
-        label: 'Patient Resources',
+        label: 'Resources',
         screen: 'faqs',
         icon: Newspaper,
         children: [
-          { label: 'FAQs & Visit Prep', screen: 'faqs' },
-          { label: 'Hospital News', screen: 'news' },
+          { label: 'FAQs', screen: 'faqs' },
+          { label: 'News & Updates', screen: 'news' },
           { label: 'Upload News', screen: 'news-upload' },
         ],
       },
-      { label: 'Contact Us', screen: 'contact', icon: Building2 },
+      { label: 'Contact', screen: 'contact', icon: Building2 },
     ],
   },
   patient: {
@@ -120,15 +119,7 @@ const ROLE_CONFIG: Record<
 };
 
 export function Header() {
-  const {
-    role,
-    screen,
-    buildPageUrl,
-    state,
-    uiPreview,
-    setUiPreview,
-    resetDemoData,
-  } = useHospital();
+  const { role, screen, buildPageUrl, state } = useHospital();
   const [menuOpen, setMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const navRef = useRef<HTMLElement>(null);
@@ -167,35 +158,20 @@ export function Header() {
       <header className="site-header">
         <div className="header-inner">
           <div className="header-top">
-            <a
-              href={buildPageUrl('public', 'home')}
-              className="brand-btn"
-              style={{ textDecoration: 'none' }}
-            >
-              <HeartPulse size={26} aria-hidden="true" />
-              <span>Arogya Care Hospital</span>
+            <a href={buildPageUrl('public', 'home')} className="brand-btn">
+              <HeartPulse size={24} aria-hidden="true" />
+              <span>{SITE_CONTENT.hospitalName}</span>
             </a>
 
-            <div className="row-wrap" style={{ gap: '0.5rem' }}>
-              <a
-                href="tel:108"
-                className="emergency-pill"
-                aria-label="Emergency helpline 108"
-              >
-                <PhoneCall size={18} aria-hidden="true" />
-                <span>Emergency: 108</span>
-              </a>
-
-              <button
-                type="button"
-                className="menu-toggle-btn"
-                aria-expanded={menuOpen}
-                aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-                onClick={() => setMenuOpen((prev) => !prev)}
-              >
-                {menuOpen ? <X size={22} /> : <Menu size={22} />}
-              </button>
-            </div>
+            <button
+              type="button"
+              className="menu-toggle-btn"
+              aria-expanded={menuOpen}
+              aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              onClick={() => setMenuOpen((prev) => !prev)}
+            >
+              {menuOpen ? <X size={22} /> : <Menu size={22} />}
+            </button>
           </div>
 
           <nav
@@ -223,9 +199,9 @@ export function Header() {
                         setOpenDropdown((prev) => (prev === item.label ? null : item.label))
                       }
                     >
-                      <Icon size={18} aria-hidden="true" />
+                      <Icon size={17} aria-hidden="true" />
                       <span>{item.label}</span>
-                      <ChevronDown size={16} aria-hidden="true" />
+                      <ChevronDown size={15} aria-hidden="true" />
                     </button>
 
                     {isDropdownOpen && (
@@ -251,9 +227,8 @@ export function Header() {
                   key={item.screen}
                   href={buildPageUrl(role, item.screen)}
                   className={`nav-link ${isActive ? 'active' : ''}`}
-                  style={{ textDecoration: 'none' }}
                 >
-                  <Icon size={18} aria-hidden="true" />
+                  <Icon size={17} aria-hidden="true" />
                   <span>{item.label}</span>
                 </a>
               );
@@ -264,7 +239,7 @@ export function Header() {
                 href={buildPageUrl('public', 'request-appointment')}
                 className="nav-book-cta"
               >
-                <CalendarCheck size={18} aria-hidden="true" />
+                <CalendarCheck size={17} aria-hidden="true" />
                 <span>Book Appointment</span>
               </a>
             )}
@@ -272,59 +247,24 @@ export function Header() {
         </div>
       </header>
 
-      {/* Prototype Role Switcher & UI State Preview Bar */}
-      <div className="prototype-bar" role="region" aria-label="Prototype role switcher">
-        <div className="prototype-bar-inner">
-          <div className="stack-sm">
-            <span style={{ fontWeight: 700, fontSize: '0.9375rem', color: '#4B5563' }}>
-              Prototype Role Switcher (Test any area):
-            </span>
+      {/* Show clean portal switcher only when inside staff/patient portal views */}
+      {role !== 'public' && (
+        <div className="prototype-bar" role="region" aria-label="Portal switcher">
+          <div className="prototype-bar-inner">
             <div className="role-pills">
               {(Object.keys(ROLE_CONFIG) as Role[]).map((r) => (
                 <a
                   key={r}
                   href={getRoleTargetUrl(r)}
                   className={`role-pill ${role === r ? 'active' : ''}`}
-                  style={{ textDecoration: 'none' }}
                 >
                   {ROLE_CONFIG[r].label}
                 </a>
               ))}
             </div>
           </div>
-
-          <div className="row-wrap">
-            <label
-              htmlFor="ui-state-preview"
-              style={{ fontWeight: 600, fontSize: '0.9375rem', color: '#4B5563' }}
-            >
-              UI State:
-            </label>
-            <select
-              id="ui-state-preview"
-              className="form-select"
-              style={{ width: 'auto', minWidth: '140px' }}
-              value={uiPreview}
-              onChange={(e) => setUiPreview(e.target.value as UiStatePreview)}
-            >
-              <option value="normal">Normal Data</option>
-              <option value="loading">Loading Screen</option>
-              <option value="empty">Empty Screen</option>
-              <option value="error">Error Screen</option>
-            </select>
-
-            <button
-              type="button"
-              className="btn btn-subtle"
-              onClick={resetDemoData}
-              title="Restore initial sample appointments, slots, and prescriptions"
-            >
-              <RotateCcw size={18} aria-hidden="true" />
-              <span>Reset Demo</span>
-            </button>
-          </div>
         </div>
-      </div>
+      )}
     </>
   );
 }
